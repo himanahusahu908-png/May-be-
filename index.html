@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A heart-touching moral story for kids about a brave little sparrow named Chiku who discovers his inner strength.">
+<meta name="keywords" content="moral story, kids story, brave sparrow, courage, kindness, inspirational story">
+<title>The Brave Little Sparrow – A Heart-Touching Moral Story for Kids</title>
+<style>
+    body {font-family: Arial, sans-serif; line-height: 1.7; padding: 10px; margin:0; background:#fafafa;}
+    .controls{position:fixed;top:10px;right:10px;display:flex;gap:10px;z-index:9999;}
+    .control-btn{padding:10px 14px; background:#333;color:#fff;border-radius:8px;cursor:pointer;border:none;transition:.3s;}
+    .control-btn:hover{opacity:.8;}
+    .container{max-width:900px;margin:auto;padding-top:60px;}
+    .card{background:#fff;padding:20px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 6px rgba(0,0,0,0.08);}
+    .moral{background:#ffe5ec;}
+    .ad-container{margin:20px 0;text-align:center;}
+    .dark-mode{background:#111;color:#eee;}
+    .dark-mode .card{background:#222;color:#fff;}
+    .dark-mode .control-btn{background:#555;}
+    h1,h2{margin-top:0;}
+</style>
+</head>
+<body>
+<div class="controls">
+    <button id="darkModeToggle" class="control-btn">🌙</button>
+    <button id="autoScrollBtn" class="control-btn">⏯️</button>
+</div>
+<div class="container">
+    <div class="card">
+        <h1>🌟 The Brave Little Sparrow</h1>
+        <h2>🕊️ Introduction</h2>
+        <p>Stories have the power to shape a child’s heart and mind. They teach lessons gently, through imagination and emotion. Today’s story, The Brave Little Sparrow, is a beautiful tale about courage, kindness, and discovering your inner strength. Even if you are small or feel weak, you can still do something wonderful for the world.</p>
+        <h2>📖 Long Story: The Brave Little Sparrow</h2>
+        <p>Deep inside the Sunflower Forest lived a tiny sparrow named Chiku...</p>
+        <p>...</p>
+    </div>
+    <div class="card moral">
+        <h2>💖 Moral of the Story</h2>
+        <p>Your size doesn't define your strength. True courage is about having a kind heart and helping others, even when you feel afraid.</p>
+    </div>
+</div>
+<script>
+const darkModeToggle = document.getElementById('darkModeToggle');
+const body = document.body;
+if(localStorage.getItem('darkMode')==='enabled'){body.classList.add('dark-mode');}
+darkModeToggle.addEventListener('click',()=>{body.classList.toggle('dark-mode');if(body.classList.contains('dark-mode')){localStorage.setItem('darkMode','enabled');}else{localStorage.removeItem('darkMode');}});
+const autoScrollBtn=document.getElementById('autoScrollBtn');let isScrolling=false,scrollInterval;
+function startScrolling(){isScrolling=true;autoScrollBtn.textContent="⏸️";scrollInterval=setInterval(()=>{window.scrollBy(0,1);if((window.innerHeight+window.scrollY)>=document.body.offsetHeight){stopScrolling();}},30);}
+function stopScrolling(){isScrolling=false;autoScrollBtn.textContent="⏯️";clearInterval(scrollInterval);}
+autoScrollBtn.addEventListener('click',()=>{if(isScrolling){stopScrolling();}else{startScrolling();}});
+</script>
+</body>
+</html>
